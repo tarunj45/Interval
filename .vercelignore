@@ -1,0 +1,12 @@
+.env
+.env.*
+.git
+.github
+.venv
+.vercel
+instance
+**/__pycache__
+backend/tests
+*.sqlite
+*.sqlite3
+*.db

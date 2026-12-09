@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "flask",
+  "buildCommand": "python backend/ops/build_static.py",
+  "functions": {
+    "app.py": {
+      "includeFiles": "frontend/**",
+      "excludeFiles": "{backend/tests/**,backend/ops/**}",
+      "maxDuration": 300
+    }
+  }
+}
