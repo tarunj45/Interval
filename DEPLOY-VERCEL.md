@@ -5,12 +5,12 @@ Use a single GitHub repository named **Interval** and import it as a single Verc
 ~~~text
 Interval/
 ├── frontend/          HTML, CSS, and JavaScript
-├── backend/           Flask, scheduling, notifications, and Python dependencies
+├── backend/           Flask, scheduling, notifications, and database models
 │   ├── database/      SQLAlchemy schema
 │   ├── ops/           Deployment and database setup commands
 │   └── tests/
 ├── app.py             Vercel entry point
-├── requirements.txt   Entry point for backend dependencies
+├── requirements.txt   Python dependencies for Vercel and local development
 └── vercel.json        Vercel build and function settings
 ~~~
 
@@ -36,7 +36,7 @@ Tracked database files define the schema. The live records, uploaded files, SQLi
 
 ## 2. Create the hosted MySQL database
 
-I recommend **Flask and managed MySQL** for this project. The schema, foreign keys, and scheduling transactions are already tested against MySQL. [Aiven for MySQL](https://aiven.io/docs/products/mysql) is one option. Create a database called `interval_app` and get its host, port, username, password, and CA certificate. Choose a database region near the Vercel function region.
+For a $0 portfolio deployment, create a [TiDB Cloud Starter instance](https://docs.pingcap.com/tidbcloud/create-tidb-cluster-serverless/) with **MySQL Compatible** mode and a **$0 monthly spending limit**. Choose a database region near the Vercel function region. Create a database named `interval_app` and get its host, port, prefixed username, password, and CA certificate.
 
 Construct a SQLAlchemy URL from the connection fields:
 
@@ -44,7 +44,7 @@ Construct a SQLAlchemy URL from the connection fields:
 mysql+pymysql://MYSQL_USER:URL_ENCODED_PASSWORD@MYSQL_HOST:MYSQL_PORT/interval_app?charset=utf8mb4
 ~~~
 
-Percent-encode reserved characters in the username or password. The app uses the provider’s CA certificate and verifies the server hostname. With Aiven, copy the PEM from its connection information. [Aiven connection and CA instructions](https://aiven.io/docs/products/mysql/howto/connect-from-mysql-workbench)
+Percent-encode reserved characters in the username or password. The app uses the CA certificate and verifies the server hostname. In TiDB Cloud, select **Connect → Public Endpoint** and download the **CA cert** linked in the connection dialog. [TiDB TLS instructions](https://docs.pingcap.com/tidbcloud/secure-connections-to-serverless-clusters/)
 
 Initialize the managed database and create your first scheduler account from the repository root with Python 3.12:
 

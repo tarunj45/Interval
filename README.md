@@ -18,7 +18,7 @@ Use Python 3.12. Start in the repository root and install dependencies. The loca
 ~~~sh
 python -m venv .venv
 # Activate the environment, then run:
-python -m pip install -r backend/requirements.txt
+python -m pip install -r requirements.txt
 python -m flask --app backend.app init-db
 python -m flask --app backend.app create-admin
 python -m flask --app backend.app seed-sample  # optional
